@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tales of the Knight</title>
+<link rel="stylesheet" href="game/style.css">
+</head>
+<body>
+<!-- Everything is laid out in a fixed 1920x1080 stage that is scaled as one piece to fit the window. -->
+<div id="stage">
+  <canvas id="game" width="1920" height="1080"></canvas>
+  <canvas id="hud" width="1920" height="1080"></canvas>
+  <div id="vignette" class="hidden"></div>
+
+  <div id="hint" class="hidden"><div class="hint-box"><span>Press</span><img id="hintKey" alt="E"><span id="hintText">to interact</span></div></div>
+
+  <div id="pickup" class="hidden">
+    <div id="pickupBox"><img id="pickupFrame" class="pixel" alt=""><span id="pickupIcon"></span></div>
+    <div id="pickupLabel"></div>
+  </div>
+
+  <div id="dialogue" class="hidden"></div>
+  <div id="fade" class="hidden"></div>
+  <div id="banner" class="banner hidden"><div id="bannerText"></div></div>
+
+  <!-- interaction prompt -->
+  <div id="prompt" class="overlay hidden">
+    <div class="prompt-box">
+      <div id="promptTitle">Interact</div>
+      <div id="promptNote" class="hidden"></div>
+      <div id="promptButtons"></div>
+    </div>
+  </div>
+
+  <!-- bonfire -->
+  <div id="bonfireMenu" class="overlay dim90 hidden">
+    <div class="panel bonfire-panel" data-tint="11,19,26">
+      <div class="title t46">BONFIRE</div>
+      <img class="divider" style="width:150px;margin-bottom:20px" alt="">
+      <button id="bfRest" class="btn w180">Rest</button>
+      <button id="bfMore" class="btn w180">More</button>
+      <button id="bfExit" class="btn w180">Exit</button>
+    </div>
+  </div>
+
+  <!-- pause -->
+  <div id="pauseMenu" class="overlay dim95 hidden">
+    <div class="panel pause-panel" data-tint="10,17,23">
+      <div id="pmMainPage" class="pause-main">
+        <div class="panel pause-left" data-tint="14,24,31">
+          <div class="title t62">PAUSED</div>
+          <img class="divider" style="width:170px;margin-bottom:18px" alt="">
+          <div class="label-green">ESC</div>
+          <div class="label-text" style="margin-bottom:22px">Return to the game</div>
+          <div class="label-green" style="margin-bottom:12px">QUICK REFERENCE</div>
+          <div id="quickRef"></div>
+        </div>
+        <div class="panel pause-right" data-tint="16,26,34">
+          <button id="pmContinue" class="btn btn-primary w220">Continue</button>
+          <button id="pmControls" class="btn w220">Controls</button>
+          <button id="pmNewGame" class="btn w220">New Game</button>
+          <button id="pmQuit" class="btn w220">Main Menu</button>
+        </div>
+      </div>
+      <div id="pmControlsPage" class="controls-page hidden">
+        <div class="controls-header">
+          <div class="title t46">CONTROLS</div>
+          <button id="pmBack" class="btn w150">Back</button>
+        </div>
+        <img class="divider" style="width:200px;margin-bottom:18px" alt="">
+        <div class="controls-grid"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- title screen -->
+  <div id="mainMenu" class="overlay black hidden">
+    <div id="menuDeco"></div>
+    <div class="glow glow1"></div><div class="glow glow2"></div><div class="glow glow3"></div>
+    <div class="main-content">
+      <div id="mmTitlePage" class="main-title-page">
+        <div class="main-title">
+          <div class="title-small">TALES OF THE</div>
+          <div class="title-big">KNIGHT</div>
+          <img class="divider" style="width:240px" alt="">
+        </div>
+        <div class="panel main-buttons" data-tint="11,19,26">
+          <button id="mmContinue" class="btn btn-primary w210">Continue</button>
+          <button id="mmNewGame" class="btn btn-primary w210">New Game</button>
+          <button id="mmControls" class="btn w210">Controls</button>
+        </div>
+      </div>
+      <div id="mmControlsPage" class="controls-page hidden">
+        <div class="controls-header">
+          <div class="title t46">CONTROLS</div>
+          <button id="mmBack" class="btn w150">Back</button>
+        </div>
+        <img class="divider" style="width:200px;margin-bottom:18px" alt="">
+        <div class="controls-grid"></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="loading">Loading...</div>
+</div>
+
+<script src="game/data.js"></script>
+<script src="game/js/config.js"></script>
+<script src="game/js/engine.js"></script>
+<script src="game/js/level.js"></script>
+<script src="game/js/player.js"></script>
+<script src="game/js/enemies.js"></script>
+<script src="game/js/world.js"></script>
+<script src="game/js/ui.js"></script>
+<script src="game/js/main.js"></script>
+</body>
+</html>
